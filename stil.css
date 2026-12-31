@@ -36,3 +36,15 @@ th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom
 th { background: var(--tablo); }
 hr { border: 0; border-top: 1px solid var(--cizgi); margin: 56px 0; }
 footer { color: var(--soluk); font-size: 0.9rem; margin-top: 48px; }
+h3 { font-size: 1rem; margin: 1.6em 0 0.4em; }
+.ozet { background: var(--tablo); border-radius: 10px; padding: 4px 18px; margin: 24px 0; }
+.dugme { display: inline-block; background: var(--vurgu); color: var(--zemin); text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+td { overflow-wrap: break-word; }
+/* Dar ekranda tablo satırları alt alta: yana kaydırma gerekmez */
+@media (max-width: 640px) {
+  .tablo table, .tablo tbody, .tablo tr, .tablo td { display: block; }
+  .tablo tr { padding: 10px 0; border-bottom: 1px solid var(--cizgi); }
+  .tablo tr:first-child { display: none; }
+  .tablo td { border: 0; padding: 2px 0; }
+  .tablo td[data-baslik]::before { content: attr(data-baslik) ": "; color: var(--soluk); }
+}
