@@ -1,160 +1,75 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dubara: Yetenekli Tavla</title>
-<meta name="description" content="Klasik Türk tavlası, yeteneklerle. Öfkeni doldur, zarı değiştir, rakibini yen. Online Dereceli maçlar, arkadaşla, bota karşı ve aynı telefonda.">
-<meta name="theme-color" content="#1b1b1e">
+<title>Dubara: Tavla 2</title>
+<meta name="description" content="2 kişilik tavla, 8 yetenek, tek Öfke barı. Şansın dönünce sen güçlen!">
+<meta name="theme-color" content="#0d4b50">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dubara">
-<meta property="og:title" content="Dubara: Yetenekli Tavla">
-<meta property="og:description" content="Klasik Türk tavlası, yeteneklerle. Öfkeni doldur, zarı değiştir, rakibini yen.">
+<meta property="og:title" content="Dubara: Tavla 2">
+<meta property="og:description" content="2 kişilik tavla, 8 yetenek, tek Öfke barı. Şansın dönünce sen güçlen!">
 <meta property="og:url" content="https://dubaragame.com/">
+<meta property="og:image" content="https://dubaragame.com/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dubaragame.com/">
+<link rel="icon" href="simge-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="simge-180.png">
 <link rel="preload" href="yazi/Unbounded-ExtraBold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="ana.css">
+<link rel="stylesheet" href="tur.css">
+<noscript><style>html,body{overflow:auto}.sahne{position:static;padding:20px}.kadraj,.golge,.kaydir,.duraklar,.ofke,#zarAt{display:none}header,.soz,.alt{position:static;translate:none;margin-bottom:24px}[data-d]{opacity:1;visibility:visible;transform:none}</style></noscript>
 </head>
 <body>
-
-<header class="kap ust">
-  <a class="marka" href="/"><span class="zar-isareti" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Dubara</a>
-  <nav>
-    <a href="#ofke">Öfke</a>
-    <a href="#yetenekler">Yetenekler</a>
-    <a href="#modlar">Nasıl oynanır</a>
-  </nav>
-</header>
-
-<main>
-
-<section class="giris">
-  <div class="kap">
-    <h1>Türk tavlası,<br><span>yeteneklerle.</span></h1>
-    <p class="alt">Kurallar bildiğin gibi. Fark şu: zar sana küsünce elin boş kalmaz. Öfkeni doldur, zarı değiştir, rakibini yen.</p>
-    <a class="play" aria-disabled="true">
-      <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9-9.4-9-9.4zm10.2 10.6 2.7 2.8-11.5 6.5 8.8-9.3zm4.5-2.6c.9.5.9 1.9 0 2.4l-2.6 1.5-3-3 3-3 2.6 1.6v.5zM5.9 1.5l11.5 6.5-2.7 2.8-8.8-9.3z"/></svg>
-      <span>Yakında Google Play'de<small>Şu an kapalı testte</small></span>
-    </a>
-    <div class="kartlar" aria-hidden="true">
-      <img src="img/yetenek/guess.png" alt="">
-      <img src="img/yetenek/mirror.png" alt="">
-      <img src="img/yetenek/entry.png" alt="">
-      <img src="img/yetenek/thirdDie.png" alt="">
-      <img src="img/yetenek/reroll.png" alt="">
-      <img src="img/yetenek/shield.png" alt="">
-      <img src="img/yetenek/freeze.png" alt="">
-      <img src="img/yetenek/sweep.png" alt="">
-    </div>
+<!--email_off--><!-- Cloudflare e-posta adresini gizlemesin -->
+<main class="sahne" id="sahne" tabindex="-1">
+  <div class="kadraj" id="kadraj">
+    <canvas id="film" aria-hidden="true"></canvas>
+    <canvas id="kor" aria-hidden="true"></canvas>
+    <svg class="tuslar" id="tuslar" viewBox="0 0 100 100" preserveAspectRatio="none" role="group" aria-label="Piyanonun haneleri"></svg>
+    <button class="nokta" data-d="patlama" id="dag" aria-label="Yanardağı yeniden patlat"></button>
+    <button class="nokta" data-d="kedi" id="sarman" aria-label="Sarmanı okşa"></button>
+    <div class="lig-adlari" id="ligAdlari" aria-hidden="true"></div>
   </div>
-</section>
+  <div class="golge"></div>
+  <header><img src="logo.webp" alt="Dubara" width="1000" height="293"></header>
 
-<section class="bolum" id="ofke">
-  <div class="kap ofke">
-    <div>
-      <h2>Şansın dönünce güçlenirsin</h2>
-      <p class="aciklama">Kötü giden oyun, geri dönüşün yakıtına dönüşür. Başına kötü bir şey geldikçe Öfke barın dolar; dolan Öfke ile yetenek kullanırsın.</p>
-      <ul>
-        <li><b>Taşın kırıldı</b> mı? Öfke kazanırsın.</li>
-        <li><b>Kapıya dayanıp oynayamadın</b> mı? Öfke kazanırsın.</li>
-        <li><b>Rakip düşeş attı</b> mı? Öfke kazanırsın.</li>
-      </ul>
-    </div>
-    <div>
-      <div class="bar-kutu">
-        <div class="bar-etiket"><span>Senin Öfken</span><span>dolmak üzere</span></div>
-        <div class="bar"><i></i></div>
-      </div>
-      <div class="bar-kutu rakip">
-        <div class="bar-etiket"><span>Rakibin Öfkesi</span><span>herkes görür</span></div>
-        <div class="bar"><i></i></div>
-      </div>
-      <p class="bar-not">İki barın da ekranda açık: rakibinin elinde ne olduğunu görür, ona göre oynarsın.</p>
-    </div>
+  <section class="soz" data-d="acilis"><h1 id="acilisBaslik">Zar küsebilir. Sen küsme!</h1><p>Bildiğin Türk tavlası, ama burada kötü zarın da bir karşılığı var.</p></section>
+  <section class="soz" data-d="ofke"><h2>Oyunun öbür yarısı: Öfke</h2><p>Başına gelen her kötülük Öfkeni doldurur.</p></section>
+  <section class="soz" data-d="kirik"><b class="arti">+3</b><h2>Taşın kırıldı</h2></section>
+  <section class="soz" data-d="kapi"><b class="arti">+2</b><h2>Kapı kapalı, oynayamadın</h2></section>
+  <section class="soz" data-d="zar"><b class="arti">+2</b><h2>Rakip 6-6 attı</h2></section>
+  <section class="soz" data-d="patlama"><h2>Şansın dönünce sen güçlen!</h2><p>Öfken doldu, sıra sende.</p></section>
+  <section class="soz" data-d="yetenek"><h2>8 yetenek, tek Öfke barı</h2><p>Herkeste aynı sekiz yetenek var, parayla satılmaz. Birine dokun, tahtada gör.</p></section>
+  <section class="soz" data-d="bogaz"><h2>Her tahta ayrı bir dünya</h2><p>Boğaz'da düşeş atınca vapur kalkar.</p></section>
+  <section class="soz" data-d="kedi"><h2>Şşt! Uyuyor.</h2><p>Dokunursan mırlar. Kızmaz, söz.</p></section>
+  <section class="soz" data-d="piyano"><h2>Taş koydukça çalar</h2><p>Hanelere dokun, kendi melodini çal.</p></section>
+  <section class="soz" data-d="oyna"><h2>Nasıl oynamak istersin?</h2></section>
+  <section class="soz" data-d="lig"><h2>Bronz'dan Düşeş'e</h2><p>Dereceli maçlarla tırman. Her lig yeni tahta, taş ve zar açar.</p></section>
+  <section class="soz" data-d="son"><h2>Zar senin, karar senin.</h2></section>
+
+  <div class="alt" data-d="acilis"><button class="dugme" id="zarAt">Zar at</button></div>
+  <a class="gizlilik" data-d="acilis" href="gizlilik/">Gizlilik</a>
+  <div class="alt yetenekler" data-d="yetenek" id="yetenekler"></div>
+  <ul class="alt modlar" data-d="oyna">
+    <li><b>Dereceli</b>Rakibinle eşleş, liglerde yüksel.</li>
+    <li><b>Arkadaşınla</b>Davet bağlantısıyla ekle, maça çağır.</li>
+    <li><b>Aynı telefonda</b>Telefonu araya koyun, karşılıklı oynayın.</li>
+    <li><b>Bota karşı</b>Kolay, Orta ya da Zor. İnternet gerekmez.</li>
+  </ul>
+  <div class="alt cikis" data-d="son">
+    <p class="dugme" aria-disabled="true">Yakında Google Play'de</p>
+    <nav><a href="gizlilik/">Gizlilik</a><a href="hesap-silme/">Hesap silme</a><a href="mailto:destek@dubaragame.com">destek@dubaragame.com</a></nav>
   </div>
-</section>
-
-<section class="bolum" id="yetenekler">
-  <div class="kap">
-    <h2>8 yetenek, her turda yeni bir karar</h2>
-    <p class="aciklama">Herkesin elinde aynı sekiz yetenek var. Hangisini ne zaman kullanacağın senin kararın.</p>
-
-    <p class="grup-baslik">Zardan önce</p>
-    <div class="yetenekler">
-      <div class="yetenek"><img src="img/yetenek/guess.png" alt=""><h3>Tahmin</h3><p>Bir sayı seç; zar tutarsa Öfke kazan.</p></div>
-      <div class="yetenek"><img src="img/yetenek/mirror.png" alt=""><h3>Ayna</h3><p>Rakibin son attığı zarları kendin oyna.</p></div>
-      <div class="yetenek"><img src="img/yetenek/entry.png" alt=""><h3>Giriş</h3><p>Bardaki taşını zarsız, istediğin açık haneden sok.</p></div>
-      <div class="yetenek"><img src="img/yetenek/thirdDie.png" alt=""><h3>Üçüncü Zar</h3><p>Üç zar at, üçünü de oyna.</p></div>
-    </div>
-
-    <p class="grup-baslik">Zardan sonra</p>
-    <div class="yetenekler">
-      <div class="yetenek"><img src="img/yetenek/reroll.png" alt=""><h3>Yeniden At</h3><p>Beğenmediğin zarı bir kez daha at.</p></div>
-      <div class="yetenek"><img src="img/yetenek/shield.png" alt=""><h3>Kalkan</h3><p>Açıktaki taşını bir tur kırılmaz yap.</p></div>
-      <div class="yetenek"><img src="img/yetenek/freeze.png" alt=""><h3>Dondur</h3><p>Rakibin açık taşını bir tur yerinde tut.</p></div>
-      <div class="yetenek"><img src="img/yetenek/sweep.png" alt=""><h3>Süpürme</h3><p>Yolun üstündeki ilk açık rakip taşını da kır.</p></div>
-    </div>
-
-    <div class="adil">
-      <div><b>Yetenekler satın alınmaz</b><span>Yalnızca oyunda kazandığın Öfke ile kullanılır. Kazanan, parayı değil kararı iyi veren olur.</span></div>
-      <div><b>Adil zar</b><span>Online maçlarda zar sunucuda atılır. Her yetenek iki oyuncuya da açıkça gösterilir.</span></div>
-      <div><b>Zorunlu reklam yok</b><span>Reklamı yalnızca sen istersen, ödül için izlersin.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="bolum" id="modlar">
-  <div class="kap">
-    <h2>Nasıl oynamak istersen</h2>
-    <p class="aciklama">Hesap açmana gerek yok: oyun seni misafir olarak başlatır. İstersen Google Play Games ile bağlanır, telefon değiştirsen de hesabını korursun.</p>
-    <div class="modlar">
-      <div class="mod"><div class="sembol">01</div><h3>Dereceli</h3><p>Rastgele bir rakiple eşleş, liglerde yüksel.</p></div>
-      <div class="mod"><div class="sembol">02</div><h3>Arkadaşla</h3><p>Arkadaşını kullanıcı adıyla ya da davet bağlantısıyla ekle, maça çağır.</p></div>
-      <div class="mod"><div class="sembol">03</div><h3>Bota karşı</h3><p>İnternet olmadan, kendi hızında pratik yap.</p></div>
-      <div class="mod"><div class="sembol">04</div><h3>Aynı telefonda</h3><p>Yanındakiyle tek telefonda karşılıklı oyna.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="bolum" id="ligler">
-  <div class="kap">
-    <h2>Bronz'dan Düşeş'e</h2>
-    <p class="aciklama">Dereceli maçlarla tırman. Her yeni kademe, o lige özel tahta, taş ve zar parçalarının kilidini açar.</p>
-    <div class="ligler">
-      <span class="lig" style="--c:#d9955a"><i></i>Bronz</span>
-      <span class="lig" style="--c:#c3ccd6"><i></i>Gümüş</span>
-      <span class="lig" style="--c:#e2b54a"><i></i>Altın</span>
-      <span class="lig" style="--c:#8fd3c0"><i></i>Platin</span>
-      <span class="lig" style="--c:#7fdcf0"><i></i>Elmas</span>
-      <span class="lig" style="--c:#b99af2"><i></i>Usta</span>
-      <span class="lig zirve" style="--c:#f07a8e"><i></i>Düşeş</span>
-    </div>
-  </div>
-</section>
-
-<section class="son">
-  <div class="kap">
-    <h2>Zar senin, karar senin.</h2>
-    <a class="play" aria-disabled="true">
-      <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9-9.4-9-9.4zm10.2 10.6 2.7 2.8-11.5 6.5 8.8-9.3zm4.5-2.6c.9.5.9 1.9 0 2.4l-2.6 1.5-3-3 3-3 2.6 1.6v.5zM5.9 1.5l11.5 6.5-2.7 2.8-8.8-9.3z"/></svg>
-      <span>Yakında Google Play'de<small>Şu an kapalı testte</small></span>
-    </a>
-  </div>
-</section>
-
+  <div class="ofke" id="ofke"><div><span>Öfken</span><output id="sayi">3</output></div><ol id="bar" aria-hidden="true"></ol></div>
+  <button class="kaydir" id="kaydir">Kaydır</button>
+  <nav class="duraklar" id="duraklar" aria-label="Duraklar"></nav>
+  <div class="yukle" id="yukle" role="status" hidden>Yükleniyor</div>
 </main>
-
-<footer class="alt-bilgi">
-  <div class="kap">
-    <span>© 2026 Dubara</span>
-    <nav>
-      <a href="gizlilik/">Gizlilik Politikası</a>
-      <a href="hesap-silme/">Hesap silme</a>
-      <a href="mailto:destek@dubaragame.com">destek@dubaragame.com</a>
-    </nav>
-  </div>
-</footer>
-
+<!--/email_off-->
+<script src="tur.js"></script>
 </body>
 </html>
